@@ -10,16 +10,6 @@ Desenvolvido em **C#** com **WPF** sobre **.NET 8**, o aplicativo já solicita e
 
 **Download direto (Release):** [Baixar última versão (.zip)](https://github.com/Tiaozin/NEXORA-PC-Tools/releases)
 
----
-
-## Capturas de Tela
-
-| Diagnóstico e Hardware | Limpeza e Otimização |
-| :---: | :---: |
-| ![Informações do PC](img/hardware.png) | ![Limpeza do Sistema](img/limpeza.png) |
-
----
-
 ## Funcionalidades
 
 - [x] **Informações do PC:** leitura detalhada de processador e memória via `WMI`, placa de vídeo dedicada/integrada via `Vortice.DXGI`, placa-mãe, versão do Windows e unidades de armazenamento.
