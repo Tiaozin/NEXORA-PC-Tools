@@ -12,17 +12,28 @@
         Foreground="#F5F3FF">
 
     <Window.Resources>
-        <Style TargetType="Button" x:Key="MenuBtn">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#A79EC2"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="3,0,0,0"/>
-            <Setter Property="Padding" Value="14,11"/>
-            <Setter Property="Margin" Value="10,2"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="Cursor" Value="Hand"/>
+        <Style TargetType="Button"
+                x:Key="MenuBtn">
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="Foreground"
+                    Value="#A79EC2"/>
+            <Setter Property="BorderBrush"
+                    Value="Transparent"/>
+            <Setter Property="BorderThickness"
+                    Value="3,0,0,0"/>
+            <Setter Property="Padding"
+                    Value="14,11"/>
+            <Setter Property="Margin"
+                    Value="10,2"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Left"/>
+            <Setter Property="FontSize"
+                    Value="13.5"/>
+            <Setter Property="FontWeight"
+                    Value="Medium"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -36,9 +47,13 @@
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#1E1833"/>
-                                <Setter Property="Foreground" Value="#F5F3FF"/>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#1E1833"/>
+                                <Setter Property="Foreground"
+                                        Value="#F5F3FF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -46,22 +61,37 @@
             </Setter>
         </Style>
 
-        <Style TargetType="Button" x:Key="MenuBtnActive" BasedOn="{StaticResource MenuBtn}">
-            <Setter Property="Background" Value="#241747"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="BorderBrush" Value="#8B5CF6"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style TargetType="Button"
+                x:Key="MenuBtnActive"
+                BasedOn="{StaticResource MenuBtn}">
+            <Setter Property="Background"
+                    Value="#241747"/>
+            <Setter Property="Foreground"
+                    Value="#FFFFFF"/>
+            <Setter Property="BorderBrush"
+                    Value="#8B5CF6"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
         </Style>
 
-        <Style TargetType="Button" x:Key="ActionBtn">
-            <Setter Property="Background" Value="#7C3AED"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="16,10"/>
-            <Setter Property="Margin" Value="0,0,10,10"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
+        <Style TargetType="Button"
+                x:Key="ActionBtn">
+            <Setter Property="Background"
+                    Value="#7C3AED"/>
+            <Setter Property="Foreground"
+                    Value="#FFFFFF"/>
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+            <Setter Property="Padding"
+                    Value="16,10"/>
+            <Setter Property="Margin"
+                    Value="0,0,10,10"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -69,14 +99,21 @@
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#8B5CF6"/>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#8B5CF6"/>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#6D28D9"/>
+                            <Trigger Property="IsPressed"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#6D28D9"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -84,9 +121,13 @@
             </Setter>
         </Style>
 
-        <Style TargetType="Button" x:Key="SecondaryBtn" BasedOn="{StaticResource ActionBtn}">
-            <Setter Property="Background" Value="#1E1833"/>
-            <Setter Property="Foreground" Value="#DDD6FE"/>
+        <Style TargetType="Button"
+                x:Key="SecondaryBtn"
+                BasedOn="{StaticResource ActionBtn}">
+            <Setter Property="Background"
+                    Value="#1E1833"/>
+            <Setter Property="Foreground"
+                    Value="#DDD6FE"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -96,13 +137,20 @@
                                 BorderThickness="1"
                                 CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#2A2047"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#2A2047"/>
+                                <Setter TargetName="Bd"
+                                        Property="BorderBrush"
+                                        Value="#7C3AED"/>
+                                <Setter Property="Foreground"
+                                        Value="#FFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -110,8 +158,11 @@
             </Setter>
         </Style>
 
-        <Style TargetType="Button" x:Key="DangerBtn" BasedOn="{StaticResource ActionBtn}">
-            <Setter Property="Background" Value="#BE123C"/>
+        <Style TargetType="Button"
+                x:Key="DangerBtn"
+                BasedOn="{StaticResource ActionBtn}">
+            <Setter Property="Background"
+                    Value="#BE123C"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -119,11 +170,15 @@
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#E11D48"/>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#E11D48"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -131,41 +186,106 @@
             </Setter>
         </Style>
 
-        <Style TargetType="Border" x:Key="CardStyle">
-            <Setter Property="Background" Value="#171326"/>
-            <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="16"/>
-            <Setter Property="BorderBrush" Value="#28213E"/>
-            <Setter Property="BorderThickness" Value="1"/>
+        <!-- Estilo das sub-abas internas (Categorias de Programas) -->
+        <Style TargetType="TabItem"
+                x:Key="SubTabStyle">
+            <Setter Property="Background"
+                    Value="#171326"/>
+            <Setter Property="Foreground"
+                    Value="#A79EC2"/>
+            <Setter Property="FontSize"
+                    Value="12.5"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Margin"
+                    Value="0,0,6,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#28213E"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="13,7">
+                            <ContentPresenter ContentSource="Header"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="BorderBrush"
+                                        Value="#7C3AED"/>
+                                <Setter Property="Foreground"
+                                        Value="#F5F3FF"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected"
+                                    Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Background"
+                                        Value="#241747"/>
+                                <Setter TargetName="Bd"
+                                        Property="BorderBrush"
+                                        Value="#8B5CF6"/>
+                                <Setter Property="Foreground"
+                                        Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <Style TargetType="CheckBox" x:Key="ModernCheckBox">
-            <Setter Property="Foreground" Value="#E9E5FF"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Margin" Value="0,0,16,10"/>
+        <Style TargetType="Border"
+                x:Key="CardStyle">
+            <Setter Property="Background"
+                    Value="#171326"/>
+            <Setter Property="CornerRadius"
+                    Value="10"/>
+            <Setter Property="Padding"
+                    Value="16"/>
+            <Setter Property="BorderBrush"
+                    Value="#28213E"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+        </Style>
+
+        <Style TargetType="CheckBox"
+                x:Key="ModernCheckBox">
+            <Setter Property="Foreground"
+                    Value="#E9E5FF"/>
+            <Setter Property="FontSize"
+                    Value="13"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Margin"
+                    Value="0,0,10,10"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <Border x:Name="Wrap"
-                                Background="#171326"
+                                Background="#120F1D"
                                 BorderBrush="#28213E"
                                 BorderThickness="1"
                                 CornerRadius="8"
-                                Padding="12,8">
+                                Padding="11,8">
                             <StackPanel Orientation="Horizontal">
                                 <Border x:Name="Box"
-                                        Width="18"
-                                        Height="18"
+                                        Width="17"
+                                        Height="17"
                                         CornerRadius="5"
                                         Background="#0D0B14"
                                         BorderBrush="#4C3B7A"
                                         BorderThickness="1.5"
-                                        Margin="0,0,9,0"
+                                        Margin="0,0,8,0"
                                         VerticalAlignment="Center">
                                     <TextBlock x:Name="CheckMark"
                                                Text="✓"
-                                               FontSize="12"
+                                               FontSize="11"
                                                FontWeight="Bold"
                                                Foreground="White"
                                                HorizontalAlignment="Center"
@@ -176,17 +296,78 @@
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Wrap" Property="BorderBrush" Value="#7C3AED"/>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="Wrap"
+                                        Property="BorderBrush"
+                                        Value="#7C3AED"/>
                             </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Wrap" Property="Background" Value="#221742"/>
-                                <Setter TargetName="Wrap" Property="BorderBrush" Value="#8B5CF6"/>
-                                <Setter TargetName="Box" Property="Background" Value="#7C3AED"/>
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#8B5CF6"/>
-                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                            <Trigger Property="IsChecked"
+                                    Value="True">
+                                <Setter TargetName="Wrap"
+                                        Property="Background"
+                                        Value="#221742"/>
+                                <Setter TargetName="Wrap"
+                                        Property="BorderBrush"
+                                        Value="#8B5CF6"/>
+                                <Setter TargetName="Box"
+                                        Property="Background"
+                                        Value="#7C3AED"/>
+                                <Setter TargetName="Box"
+                                        Property="BorderBrush"
+                                        Value="#8B5CF6"/>
+                                <Setter TargetName="CheckMark"
+                                        Property="Visibility"
+                                        Value="Visible"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Barra de Rolagem Moderna -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width"
+                    Value="7"/>
+            <Setter Property="MinWidth"
+                    Value="7"/>
+            <Setter Property="Background"
+                    Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent"
+                                Margin="2,0,0,0">
+                            <Track x:Name="PART_Track"
+                                    IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="ThumbBd"
+                                                        Background="#3B2D63"
+                                                        CornerRadius="3.5"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver"
+                                                            Value="True">
+                                                        <Setter TargetName="ThumbBd"
+                                                                Property="Background"
+                                                                Value="#8B5CF6"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging"
+                                                            Value="True">
+                                                        <Setter TargetName="ThumbBd"
+                                                                Property="Background"
+                                                                Value="#A78BFA"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -204,9 +385,14 @@
                 BorderBrush="#28213E"
                 BorderThickness="0,0,1,0">
             <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Top" Margin="18,22,18,20">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="42" Height="42" CornerRadius="10" Margin="0,0,12,0">
+                <StackPanel DockPanel.Dock="Top"
+                        Margin="18,22,18,20">
+                    <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                        <Border Width="42"
+                                Height="42"
+                                CornerRadius="10"
+                                Margin="0,0,12,0">
                             <Image Source="pack://application:,,,/Assets/nexora_logo.png"
                                    RenderOptions.BitmapScalingMode="HighQuality"/>
                         </Border>
@@ -215,16 +401,19 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Foreground="#F5F3FF"/>
-                            <TextBlock Text="PC Tools • v2.0"
+                            <TextBlock Text="PC Tools • v3.0"
                                        FontSize="11.5"
                                        FontWeight="Medium"
                                        Foreground="#9F7AEA"/>
                         </StackPanel>
                     </StackPanel>
-                    <Border Height="1" Background="#28213E" Margin="0,18,0,0"/>
+                    <Border Height="1"
+                            Background="#28213E"
+                            Margin="0,18,0,0"/>
                 </StackPanel>
 
-                <StackPanel x:Name="SidebarMenu" DockPanel.Dock="Top">
+                <StackPanel x:Name="SidebarMenu"
+                        DockPanel.Dock="Top">
                     <TextBlock Text="SISTEMAS"
                                FontSize="10.5"
                                FontWeight="Bold"
@@ -235,7 +424,8 @@
                             Tag="Ativacao"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🔑" Margin="0,0,10,0"/>
+                            <TextBlock Text="🔑"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Ativação"/>
                         </StackPanel>
                     </Button>
@@ -244,8 +434,19 @@
                             Tag="Programas"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📦" Margin="0,0,10,0"/>
+                            <TextBlock Text="📦"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Programas (WinGet)"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnNavIsos"
+                            Style="{StaticResource MenuBtn}"
+                            Tag="Isos"
+                            Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="💿"
+                                    Margin="0,0,10,0"/>
+                            <TextBlock Text="Download de ISOs"/>
                         </StackPanel>
                     </Button>
 
@@ -259,7 +460,8 @@
                             Tag="Info"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="💻" Margin="0,0,10,0"/>
+                            <TextBlock Text="💻"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Informações do PC"/>
                         </StackPanel>
                     </Button>
@@ -268,7 +470,8 @@
                             Tag="Otimizacao"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🚀" Margin="0,0,10,0"/>
+                            <TextBlock Text="🚀"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Otimização"/>
                         </StackPanel>
                     </Button>
@@ -277,7 +480,8 @@
                             Tag="Energia"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="⚡" Margin="0,0,10,0"/>
+                            <TextBlock Text="⚡"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Energia"/>
                         </StackPanel>
                     </Button>
@@ -286,7 +490,8 @@
                             Tag="Drivers"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🎮" Margin="0,0,10,0"/>
+                            <TextBlock Text="🎮"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Drivers"/>
                         </StackPanel>
                     </Button>
@@ -295,7 +500,8 @@
                             Tag="Limpeza"
                             Click="Nav_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🧹" Margin="0,0,10,0"/>
+                            <TextBlock Text="🧹"
+                                    Margin="0,0,10,0"/>
                             <TextBlock Text="Limpeza"/>
                         </StackPanel>
                     </Button>
@@ -309,7 +515,10 @@
                         BorderThickness="1"
                         CornerRadius="8">
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="8" Height="8" Fill="#8B5CF6" Margin="0,0,8,0"/>
+                        <Ellipse Width="8"
+                                Height="8"
+                                Fill="#8B5CF6"
+                                Margin="0,0,8,0"/>
                         <TextBlock Text="Modo Administrador"
                                    FontSize="11.5"
                                    Foreground="#A79EC2"/>
@@ -318,12 +527,14 @@
             </DockPanel>
         </Border>
 
-        <Grid Grid.Column="1" Margin="24,22,24,20">
+        <Grid Grid.Column="1"
+                Margin="24,22,24,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="190"/>
             </Grid.RowDefinitions>
 
+            <!-- PANEL: INFORMAÇÕES DO PC -->
             <ScrollViewer x:Name="PanelInfo"
                           Grid.Row="0"
                           VerticalScrollBarVisibility="Auto"
@@ -355,9 +566,10 @@
                         </Border>
                     </DockPanel>
 
-                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,10">
                         <StackPanel>
-                            <TextBlock Text="PROCESSADOR (WMI)"
+                            <TextBlock Text="PROCESSADOR"
                                        FontSize="10.5"
                                        FontWeight="Bold"
                                        Foreground="#9F7AEA"/>
@@ -372,9 +584,10 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,10">
                         <StackPanel>
-                            <TextBlock Text="PLACA DE VÍDEO (VORTICE.DXGI)"
+                            <TextBlock Text="PLACA DE VÍDEO"
                                        FontSize="10.5"
                                        FontWeight="Bold"
                                        Foreground="#9F7AEA"/>
@@ -395,9 +608,11 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,5,0">
+                        <Border Grid.Column="0"
+                                Style="{StaticResource CardStyle}"
+                                Margin="0,0,5,0">
                             <StackPanel>
-                                <TextBlock Text="MEMÓRIA RAM (WMI)"
+                                <TextBlock Text="MEMÓRIA RAM"
                                            FontSize="10.5"
                                            FontWeight="Bold"
                                            Foreground="#9F7AEA"/>
@@ -412,7 +627,9 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="5,0,0,0">
+                        <Border Grid.Column="1"
+                                Style="{StaticResource CardStyle}"
+                                Margin="5,0,0,0">
                             <StackPanel>
                                 <TextBlock Text="PLACA-MÃE &amp; SISTEMA"
                                            FontSize="10.5"
@@ -452,6 +669,7 @@
                 </StackPanel>
             </ScrollViewer>
 
+            <!-- PANEL: ATIVAÇÃO -->
             <StackPanel x:Name="PanelAtivacao"
                         Grid.Row="0"
                         Visibility="Collapsed">
@@ -511,83 +729,368 @@
                 </Border>
             </StackPanel>
 
-            <StackPanel x:Name="PanelProgramas"
-                        Grid.Row="0"
-                        Visibility="Collapsed">
-                <TextBlock Text="Gerenciador de Programas (WinGet)"
-                           FontSize="22"
-                           FontWeight="Bold"
-                           Margin="0,0,0,4"/>
-                <TextBlock Text="Instale aplicativos essenciais em lote ou pesquise pacotes diretamente pelo WinGet"
-                           FontSize="12.5"
-                           Foreground="#A79EC2"
-                           Margin="0,0,0,16"/>
+            <!-- PANEL: PROGRAMAS (WINGET COM CATEGORIAS) -->
+            <ScrollViewer x:Name="PanelProgramas"
+                          Grid.Row="0"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed"
+                          Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Gerenciador de Programas (WinGet)"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="Marque os programas desejados nas categorias abaixo e instale tudo de uma vez"
+                               FontSize="12.5"
+                               Foreground="#A79EC2"
+                               Margin="0,0,0,14"/>
 
-                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
-                    <StackPanel>
-                        <TextBlock Text="INSTALAÇÃO RÁPIDA"
-                                   FontSize="10.5"
-                                   FontWeight="Bold"
-                                   Foreground="#9F7AEA"
-                                   Margin="0,0,0,10"/>
-                        <WrapPanel x:Name="WrapAppsRapidos" Margin="0,0,0,6">
-                            <CheckBox Content="Google Chrome" Tag="Google.Chrome" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="7-Zip" Tag="7zip.7zip" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="Discord" Tag="Discord.Discord" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="VLC Media Player" Tag="VideoLAN.VLC" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="VS Code" Tag="Microsoft.VisualStudioCode" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="Steam" Tag="Valve.Steam" Style="{StaticResource ModernCheckBox}"/>
-                            <CheckBox Content="Git" Tag="Git.Git" Style="{StaticResource ModernCheckBox}"/>
-                        </WrapPanel>
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TabControl x:Name="TabCategoriasApps"
+                                        Background="Transparent"
+                                        BorderThickness="0">
+                                <TabControl.Resources>
+                                    <Style TargetType="TabPanel">
+                                        <Setter Property="HorizontalAlignment"
+                                                Value="Left"/>
+                                    </Style>
+                                </TabControl.Resources>
 
-                        <WrapPanel>
-                            <Button Content="Instalar Selecionados"
-                                    Style="{StaticResource ActionBtn}"
-                                    Margin="0,0,10,0"
-                                    Click="BtnInstalarSelecionados_Click"/>
-                            <Button Content="Atualizar Todos (Upgrade All)"
-                                    Style="{StaticResource SecondaryBtn}"
-                                    Margin="0"
-                                    Click="BtnWingetUpgradeAll_Click"/>
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
+                                <!-- ABA 1: POPULARES -->
+                                <TabItem Header="⭐ Populares"
+                                        Style="{StaticResource SubTabStyle}">
+                                    <WrapPanel x:Name="WrapPopulares"
+                                            Margin="0,8,0,2">
+                                        <CheckBox Content="Google Chrome"
+                                                Tag="Google.Chrome"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Brave Browser"
+                                                Tag="Brave.Brave"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Mozilla Firefox"
+                                                Tag="Mozilla.Firefox"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="7-Zip"
+                                                Tag="7zip.7zip"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="WinRAR"
+                                                Tag="RARLab.WinRAR"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="VLC Media Player"
+                                                Tag="VideoLAN.VLC"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Discord"
+                                                Tag="Discord.Discord"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Spotify"
+                                                Tag="Spotify.Spotify"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Steam"
+                                                Tag="Valve.Steam"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="WhatsApp"
+                                                Tag="9NKSQGP7F2NH"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                    </WrapPanel>
+                                </TabItem>
 
-                <Border Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <TextBlock Text="BUSCA OU PACOTE POR ID"
-                                   FontSize="10.5"
-                                   FontWeight="Bold"
-                                   Foreground="#9F7AEA"
-                                   Margin="0,0,0,10"/>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBox x:Name="TxtPacoteWinget"
-                                     Width="340"
-                                     Padding="10,9"
-                                     FontSize="13"
-                                     Background="#0D0B14"
-                                     Foreground="#F5F3FF"
-                                     CaretBrush="#8B5CF6"
-                                     BorderBrush="#3B2D63"
-                                     BorderThickness="1"
-                                     Margin="0,0,10,0"/>
-                            <Button Content="Buscar"
-                                    Style="{StaticResource SecondaryBtn}"
-                                    Margin="0,0,8,0"
-                                    Click="BtnWingetSearch_Click"/>
-                            <Button Content="Instalar"
-                                    Style="{StaticResource ActionBtn}"
-                                    Margin="0,0,8,0"
-                                    Click="BtnWingetInstallId_Click"/>
-                            <Button Content="Desinstalar"
-                                    Style="{StaticResource DangerBtn}"
-                                    Margin="0"
-                                    Click="BtnWingetUninstallId_Click"/>
+                                <!-- ABA 2: FERRAMENTAS & HARDWARE -->
+                                <TabItem Header="🛠️ Hardware &amp; Diagnóstico"
+                                        Style="{StaticResource SubTabStyle}">
+                                    <WrapPanel x:Name="WrapFerramentas"
+                                            Margin="0,8,0,2">
+                                        <CheckBox Content="CPU-Z"
+                                                Tag="CPUID.CPU-Z"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="GPU-Z"
+                                                Tag="TechPowerUp.GPU-Z"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="MSI Afterburner"
+                                                Tag="Guru3D.Afterburner"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="DDU (Display Driver Uninstaller)"
+                                                Tag="Wagnardsoft.DisplayDriverUninstaller"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="CrystalDiskInfo"
+                                                Tag="CrystalDewWorld.CrystalDiskInfo"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="CrystalDiskMark"
+                                                Tag="CrystalDewWorld.CrystalDiskMark"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="HWiNFO"
+                                                Tag="REALiX.HWiNFO"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="HWMonitor"
+                                                Tag="CPUID.HWMonitor"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Fraps"
+                                                Tag="Beepa.Fraps"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="FurMark"
+                                                Tag="Geeks3D.FurMark"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Mem Reduct"
+                                                Tag="Henry++.MemReduct"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                    </WrapPanel>
+                                </TabItem>
+
+                                <!-- ABA 3: JOGOS & LAUNCHERS -->
+                                <TabItem Header="🎮 Jogos &amp; Launchers"
+                                        Style="{StaticResource SubTabStyle}">
+                                    <WrapPanel x:Name="WrapJogos"
+                                            Margin="0,8,0,2">
+                                        <CheckBox Content="Steam"
+                                                Tag="Valve.Steam"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Epic Games Launcher"
+                                                Tag="EpicGames.EpicGamesLauncher"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Discord"
+                                                Tag="Discord.Discord"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="EA App"
+                                                Tag="ElectronicArts.EADesktop"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Ubisoft Connect"
+                                                Tag="Ubisoft.Connect"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Battle.net"
+                                                Tag="Blizzard.BattleNet"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                    </WrapPanel>
+                                </TabItem>
+
+                                <!-- ABA 4: RUNTIMES & SISTEMA -->
+                                <TabItem Header="⚙️ Runtimes &amp; DLLs"
+                                        Style="{StaticResource SubTabStyle}">
+                                    <WrapPanel x:Name="WrapRuntimes"
+                                            Margin="0,8,0,2">
+                                        <CheckBox Content="Visual C++ 2015-2022 (x64)"
+                                                Tag="Microsoft.VCRedist.2015+.x64"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Visual C++ 2015-2022 (x86)"
+                                                Tag="Microsoft.VCRedist.2015+.x86"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="DirectX End-User Runtime"
+                                                Tag="Microsoft.DirectX"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content=".NET Desktop Runtime 8"
+                                                Tag="Microsoft.DotNet.DesktopRuntime.8"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Java Runtime (Adoptium 21)"
+                                                Tag="EclipseAdoptium.Temurin.21.JRE"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                    </WrapPanel>
+                                </TabItem>
+
+                                <!-- ABA 5: DEV & UTILITÁRIOS -->
+                                <TabItem Header="💻 Dev &amp; Suporte"
+                                        Style="{StaticResource SubTabStyle}">
+                                    <WrapPanel x:Name="WrapDev"
+                                            Margin="0,8,0,2">
+                                        <CheckBox Content="Visual Studio Code"
+                                                Tag="Microsoft.VisualStudioCode"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Git"
+                                                Tag="Git.Git"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="Notepad++"
+                                                Tag="Notepad++.Notepad++"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="qBittorrent"
+                                                Tag="qBittorrent.qBittorrent"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="AnyDesk"
+                                                Tag="AnyDeskSoftwareGmbH.AnyDesk"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                        <CheckBox Content="TeamViewer"
+                                                Tag="TeamViewer.TeamViewer"
+                                                Style="{StaticResource ModernCheckBox}"/>
+                                    </WrapPanel>
+                                </TabItem>
+                            </TabControl>
+
+                            <Border Height="1"
+                                    Background="#28213E"
+                                    Margin="0,6,0,12"/>
+
+                            <WrapPanel>
+                                <Button x:Name="BtnInstalarApps"
+                                        Content="Instalar Selecionados (Todas as Abas)"
+                                        Style="{StaticResource ActionBtn}"
+                                        Margin="0,0,10,0"
+                                        Click="BtnInstalarSelecionados_Click"/>
+                                <Button x:Name="BtnLimparApps"
+                                        Content="Limpar Seleção"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Margin="0,0,10,0"
+                                        Click="BtnLimparSelecaoApps_Click"/>
+                                <Button x:Name="BtnUpgradeApps"
+                                        Content="Atualizar Todos (Upgrade All)"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Margin="0"
+                                        Click="BtnWingetUpgradeAll_Click"/>
+                            </WrapPanel>
                         </StackPanel>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
+                    </Border>
 
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="BUSCA OU PACOTE POR ID MANUAL"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="TxtPacoteWinget"
+                                         Width="340"
+                                         Padding="10,9"
+                                         FontSize="13"
+                                         Background="#0D0B14"
+                                         Foreground="#F5F3FF"
+                                         CaretBrush="#8B5CF6"
+                                         BorderBrush="#3B2D63"
+                                         BorderThickness="1"
+                                         Margin="0,0,10,0"/>
+                                <Button Content="Buscar"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Margin="0,0,8,0"
+                                        Click="BtnWingetSearch_Click"/>
+                                <Button Content="Instalar"
+                                        Style="{StaticResource ActionBtn}"
+                                        Margin="0,0,8,0"
+                                        Click="BtnWingetInstallId_Click"/>
+                                <Button Content="Desinstalar"
+                                        Style="{StaticResource DangerBtn}"
+                                        Margin="0"
+                                        Click="BtnWingetUninstallId_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PANEL: DOWNLOAD DE ISOS -->
+            <ScrollViewer x:Name="PanelIsos"
+                          Grid.Row="0"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed"
+                          Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Download de ISOs do Windows"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="Baixe imagens oficiais limpas direto dos servidores da Microsoft"
+                               FontSize="12.5"
+                               Foreground="#A79EC2"
+                               Margin="0,0,0,16"/>
+
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="WINDOWS 10 &amp; 11 (CONSUMIDOR)"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,10"/>
+                            <WrapPanel>
+                                <Button Content="Windows 11"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnIsoWin11_Click"/>
+                                <Button Content="Windows 10"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnIsoWin10_Click"/>
+                                <Button Content="Media Creation Tool (Win 11)"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnMctWin11_Click"/>
+                                <Button Content="Media Creation Tool (Win 10)"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnMctWin10_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="EDIÇÕES ENTERPRISE LTSC &amp; SERVER"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,10"/>
+                            <WrapPanel>
+                                <Button Content="Windows 11 Enterprise LTSC"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnIsoWin11Ltsc_Click"/>
+                                <Button Content="Windows 10 Enterprise LTSC"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnIsoWin10Ltsc_Click"/>
+                                <Button Content="Windows Server (Evaluation)"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnIsoServer_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="CRIAR PENDRIVE BOOTÁVEL"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="Baixar Rufus (Oficial)"
+                                        Style="{StaticResource ActionBtn}"
+                                        Click="BtnBaixarRufus_Click"/>
+                                <Button Content="Baixar Ventoy (Oficial)"
+                                        Style="{StaticResource SecondaryBtn}"
+                                        Click="BtnBaixarVentoy_Click"/>
+                            </WrapPanel>
+
+                            <Border Background="#120F1D"
+                                    BorderBrush="#8B5CF6"
+                                    BorderThickness="3,0,0,0"
+                                    CornerRadius="8"
+                                    Padding="14">
+                                <StackPanel>
+                                    <TextBlock Text="Como criar pendrive apenas extraindo a ISO (Sem programas):"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="#F5F3FF"
+                                               Margin="0,0,0,6"/>
+                                    <TextBlock Text="1. Formate o pendrive em FAT32 (funciona direto no boot UEFI moderno)."
+                                               FontSize="12.5"
+                                               Foreground="#A79EC2"
+                                               Margin="0,0,0,4"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="2. Abra o arquivo .ISO com o 7-Zip, WinRAR ou Explorador do Windows."
+                                               FontSize="12.5"
+                                               Foreground="#A79EC2"
+                                               Margin="0,0,0,4"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="3. Copie e cole todos os arquivos extraídos direto na raiz do pendrive."
+                                               FontSize="12.5"
+                                               Foreground="#A79EC2"
+                                               Margin="0,0,0,4"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="Nota: Se o arquivo 'install.wim' passar de 4 GB, o FAT32 não aceita — nesse caso use o Rufus ou Ventoy."
+                                               FontSize="12.5"
+                                               Foreground="#9F7AEA"
+                                               Margin="0,4,0,0"
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PANEL: OTIMIZAÇÃO -->
             <StackPanel x:Name="PanelOtimizacao"
                         Grid.Row="0"
                         Visibility="Collapsed">
@@ -602,7 +1105,7 @@
 
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
-                        <TextBlock Text="Desativa serviços desnecessários (SysMain, DiagTrack, Xbox, Maps, Fax...), salva backup automático em AppData\\NEXORA e executa a limpeza completa."
+                        <TextBlock Text="Desativa serviços desnecessários (SysMain, DiagTrack, Xbox, Maps, Fax...), salva backup automático em AppData\NEXORA e executa a limpeza completa."
                                    Foreground="#D4CEE8"
                                    FontSize="13.5"
                                    TextWrapping="Wrap"
@@ -628,6 +1131,7 @@
                 </Border>
             </StackPanel>
 
+            <!-- PANEL: ENERGIA -->
             <StackPanel x:Name="PanelEnergia"
                         Grid.Row="0"
                         Visibility="Collapsed">
@@ -674,6 +1178,7 @@
                 </Border>
             </StackPanel>
 
+            <!-- PANEL: DRIVERS -->
             <StackPanel x:Name="PanelDrivers"
                         Grid.Row="0"
                         Visibility="Collapsed">
@@ -707,6 +1212,7 @@
                 </Border>
             </StackPanel>
 
+            <!-- PANEL: LIMPEZA -->
             <StackPanel x:Name="PanelLimpeza"
                         Grid.Row="0"
                         Visibility="Collapsed">
@@ -755,6 +1261,7 @@
                 </Border>
             </StackPanel>
 
+            <!-- CONSOLE DE LOG -->
             <Border Grid.Row="1"
                     Background="#09070E"
                     CornerRadius="10"
@@ -768,7 +1275,10 @@
                     </Grid.RowDefinitions>
                     <DockPanel Margin="0,0,0,6">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Fill="#8B5CF6" Margin="0,0,8,0"/>
+                            <Ellipse Width="7"
+                                    Height="7"
+                                    Fill="#8B5CF6"
+                                    Margin="0,0,8,0"/>
                             <TextBlock Text="CONSOLE DE EXECUÇÃO"
                                        FontSize="11"
                                        FontWeight="Bold"
