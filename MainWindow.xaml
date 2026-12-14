@@ -505,6 +505,32 @@
                             <TextBlock Text="Limpeza"/>
                         </StackPanel>
                     </Button>
+                    <Button x:Name="BtnNavMemoria"
+                            Style="{StaticResource MenuBtn}"
+                            Tag="Memoria"
+                            Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🧠"
+                                    Margin="0,0,10,0"/>
+                            <TextBlock Text="Memória RAM"/>
+                        </StackPanel>
+                    </Button>
+
+                    <TextBlock Text="GERAL"
+                               FontSize="10.5"
+                               FontWeight="Bold"
+                               Foreground="#6E648C"
+                               Margin="22,18,0,6"/>
+                    <Button x:Name="BtnNavConfig"
+                            Style="{StaticResource MenuBtn}"
+                            Tag="Config"
+                            Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙️"
+                                    Margin="0,0,10,0"/>
+                            <TextBlock Text="Configurações"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
 
                 <Border DockPanel.Dock="Bottom"
@@ -1260,6 +1286,251 @@
                     </WrapPanel>
                 </Border>
             </StackPanel>
+
+            <!-- PANEL: MEMÓRIA RAM -->
+            <ScrollViewer x:Name="PanelMemoria"
+                          Grid.Row="0"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed"
+                          Margin="0,0,0,14">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Otimizador de Memória RAM"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#F5F3FF"/>
+                            <TextBlock Text="Monitoramento em tempo real, limpeza de cache e automação em segundo plano"
+                                       FontSize="12.5"
+                                       Foreground="#A79EC2"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="BtnLimparRamAgora"
+                                Content="⚡ Limpar RAM Agora"
+                                Style="{StaticResource ActionBtn}"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0"
+                                Click="BtnLimparRamAgora_Click"/>
+                    </DockPanel>
+
+                    <!-- Card de Status em Tempo Real -->
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="USO ATUAL DA MEMÓRIA FÍSICA"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="#9F7AEA"/>
+                                <TextBlock x:Name="TxtRamPercentualLivre"
+                                           Text="Livre: --% • Paginação livre: --% • Cache livre: --%"
+                                           HorizontalAlignment="Right"
+                                           FontSize="12"
+                                           Foreground="#A79EC2"/>
+                            </DockPanel>
+
+                            <TextBlock x:Name="TxtRamResumo"
+                                       Text="Carregando..."
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="#F5F3FF"
+                                       Margin="0,0,0,10"/>
+
+                            <ProgressBar x:Name="PbUsoRam"
+                                         Height="10"
+                                         Maximum="100"
+                                         Value="0"
+                                         Background="#0D0B14"
+                                         Foreground="#8B5CF6"
+                                         BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Duas colunas: O que limpar + Automação -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Esquerda: Áreas de Limpeza -->
+                        <Border Grid.Column="0"
+                                Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="ÁREAS DE LIMPEZA"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="#9F7AEA"
+                                           Margin="0,0,0,12"/>
+
+                                <CheckBox x:Name="ChkWorkingSet"
+                                          Content="Working Set (Processos em execução)"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0,0,0,8"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+                                <CheckBox x:Name="ChkStandbyList"
+                                          Content="Standby List (Cache de arquivos)"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0,0,0,8"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+                                <CheckBox x:Name="ChkModifiedList"
+                                          Content="Modified Page List"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0,0,0,8"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+                                <CheckBox x:Name="ChkLowPriorityStandby"
+                                          Content="Low Priority Standby List"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Direita: Limpeza Automática -->
+                        <Border Grid.Column="2"
+                                Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="LIMPEZA AUTOMÁTICA"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="#9F7AEA"
+                                           Margin="0,0,0,12"/>
+
+                                <CheckBox x:Name="ChkAutoPorcentagem"
+                                          Content="Limpar quando o uso ultrapassar:"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0,0,0,8"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+
+                                <Grid Margin="4,0,4,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="48"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Slider x:Name="SldLimitePorcentagem"
+                                            Minimum="50"
+                                            Maximum="95"
+                                            Value="80"
+                                            TickFrequency="5"
+                                            IsSnapToTickEnabled="True"
+                                            VerticalAlignment="Center"
+                                            ValueChanged="SldLimitePorcentagem_ValueChanged"/>
+                                    <TextBlock x:Name="TxtLimitePorcentagem"
+                                               Grid.Column="1"
+                                               Text="80%"
+                                               FontSize="13.5"
+                                               FontWeight="Bold"
+                                               Foreground="#C4B5FD"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+
+                                <CheckBox x:Name="ChkAutoTempo"
+                                          Content="Limpar periodicamente por tempo:"
+                                          Style="{StaticResource ModernCheckBox}"
+                                          Margin="0,0,0,8"
+                                          Checked="RamConfig_Changed"
+                                          Unchecked="RamConfig_Changed"/>
+
+                                <StackPanel Orientation="Horizontal"
+                                            Margin="4,2,0,0">
+                                    <TextBlock Text="A cada"
+                                               FontSize="13"
+                                               Foreground="#A79EC2"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0"/>
+                                    <TextBox x:Name="TxtIntervaloMinutos"
+                                             Width="65"
+                                             Padding="8,6"
+                                             FontSize="13"
+                                             Text="15"
+                                             TextAlignment="Center"
+                                             Background="#0D0B14"
+                                             Foreground="#F5F3FF"
+                                             CaretBrush="#8B5CF6"
+                                             BorderBrush="#3B2D63"
+                                             BorderThickness="1"
+                                             LostFocus="TxtIntervaloMinutos_LostFocus"/>
+                                    <TextBlock Text="minutos"
+                                               FontSize="13"
+                                               Foreground="#A79EC2"
+                                               VerticalAlignment="Center"
+                                               Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PANEL: CONFIGURAÇÕES -->
+            <ScrollViewer x:Name="PanelConfig"
+                          Grid.Row="0"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed"
+                          Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Configurações"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="Preferências gerais de inicialização e comportamento em segundo plano"
+                               FontSize="12.5"
+                               Foreground="#A79EC2"
+                               Margin="0,0,0,16"/>
+
+                    <Border Style="{StaticResource CardStyle}"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="INICIALIZAÇÃO E BANDEJA DO SISTEMA"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,12"/>
+
+                            <CheckBox x:Name="ChkIniciarComWindows"
+                                      Content="Iniciar o NEXORA PC Tools junto com o Windows (minimizado na bandeja)"
+                                      Style="{StaticResource ModernCheckBox}"
+                                      Margin="0,0,0,8"
+                                      Checked="ChkIniciarComWindows_Changed"
+                                      Unchecked="ChkIniciarComWindows_Changed"/>
+
+                            <CheckBox x:Name="ChkMinimizarBandeja"
+                                      Content="Manter rodando na bandeja do sistema ao clicar em Fechar (X)"
+                                      Style="{StaticResource ModernCheckBox}"
+                                      Margin="0,0,0,8"
+                                      Checked="RamConfig_Changed"
+                                      Unchecked="RamConfig_Changed"/>
+
+                            <CheckBox x:Name="ChkExibirNotificacoes"
+                                      Content="Exibir notificações na bandeja quando a RAM for limpa automaticamente"
+                                      Style="{StaticResource ModernCheckBox}"
+                                      Margin="0"
+                                      Checked="RamConfig_Changed"
+                                      Unchecked="RamConfig_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="SOBRE O NEXORA"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#9F7AEA"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock Text="As configurações são salvas automaticamente em AppData\NEXORA\config_ram.json."
+                                       FontSize="12.5"
+                                       Foreground="#A79EC2"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
 
             <!-- CONSOLE DE LOG -->
             <Border Grid.Row="1"

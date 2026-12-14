@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Runtime.InteropServices;
 using System.Windows.Interop;
 
 namespace NEXUS_PC_Tools
@@ -14,6 +15,10 @@ namespace NEXUS_PC_Tools
     {
         [DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+
+        private System.Windows.Forms.NotifyIcon? _trayIcon;
+        private bool _carregandoConfig = false;
+        private bool _encerrandoAplicacao = false;
 
         private void AplicarBarraTituloEscura()
         {
@@ -28,6 +33,18 @@ namespace NEXUS_PC_Tools
         {
             InitializeComponent();
             Loaded += MainWindow_Loaded;
+            Closing += MainWindow_Closing;
+
+            InicializarBandejaEMemoria();
+            CarregarInterfaceConfiguracoes();
+
+            // Se iniciou junto com o Windows (--minimized), esconde a janela direto
+            if (Environment.GetCommandLineArgs().Contains("--minimized"))
+            {
+                WindowState = WindowState.Minimized;
+                ShowInTaskbar = false;
+                Hide();
+            }
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -59,7 +76,11 @@ namespace NEXUS_PC_Tools
         private void Nav_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not string tag) return;
+            SelecionarAba(tag, btn);
+        }
 
+        private void SelecionarAba(string tag, Button? botaoAtivo = null)
+        {
             PanelInfo.Visibility = tag == "Info" ? Visibility.Visible : Visibility.Collapsed;
             PanelAtivacao.Visibility = tag == "Ativacao" ? Visibility.Visible : Visibility.Collapsed;
             PanelProgramas.Visibility = tag == "Programas" ? Visibility.Visible : Visibility.Collapsed;
@@ -68,6 +89,8 @@ namespace NEXUS_PC_Tools
             PanelEnergia.Visibility = tag == "Energia" ? Visibility.Visible : Visibility.Collapsed;
             PanelDrivers.Visibility = tag == "Drivers" ? Visibility.Visible : Visibility.Collapsed;
             PanelLimpeza.Visibility = tag == "Limpeza" ? Visibility.Visible : Visibility.Collapsed;
+            PanelMemoria.Visibility = tag == "Memoria" ? Visibility.Visible : Visibility.Collapsed;
+            PanelConfig.Visibility = tag == "Config" ? Visibility.Visible : Visibility.Collapsed;
 
             var normalStyle = (Style)FindResource("MenuBtn");
             var activeStyle = (Style)FindResource("MenuBtnActive");
@@ -75,7 +98,10 @@ namespace NEXUS_PC_Tools
             foreach (var child in SidebarMenu.Children)
             {
                 if (child is Button navBtn)
-                    navBtn.Style = navBtn == btn ? activeStyle : normalStyle;
+                {
+                    bool ativo = botaoAtivo != null ? navBtn == botaoAtivo : (navBtn.Tag as string == tag);
+                    navBtn.Style = ativo ? activeStyle : normalStyle;
+                }
             }
         }
 
@@ -89,6 +115,194 @@ namespace NEXUS_PC_Tools
         }
 
         private void BtnLimparLog_Click(object sender, RoutedEventArgs e) => TxtLog.Clear();
+
+        // --- BANDEJA DO SISTEMA E MEMÓRIA RAM ---
+        private void InicializarBandejaEMemoria()
+        {
+            _trayIcon = new System.Windows.Forms.NotifyIcon
+            {
+                Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!),
+                Visible = true,
+                Text = "NEXORA PC Tools"
+            };
+
+            var menu = new System.Windows.Forms.ContextMenuStrip();
+
+            var itemAbrir = new System.Windows.Forms.ToolStripMenuItem("Abrir o NEXORA");
+            itemAbrir.Font = new System.Drawing.Font(itemAbrir.Font, System.Drawing.FontStyle.Bold);
+            itemAbrir.Click += (s, e) => RestaurarJanelaPrincipal();
+
+            var itemConfig = new System.Windows.Forms.ToolStripMenuItem("Configurações");
+            itemConfig.Click += (s, e) =>
+            {
+                RestaurarJanelaPrincipal();
+                SelecionarAba("Config", BtnNavConfig);
+            };
+
+            var itemSair = new System.Windows.Forms.ToolStripMenuItem("Sair");
+            itemSair.Click += (s, e) =>
+            {
+                _encerrandoAplicacao = true;
+                if (_trayIcon != null)
+                {
+                    _trayIcon.Visible = false;
+                    _trayIcon.Dispose();
+                }
+                Application.Current.Shutdown();
+            };
+
+            menu.Items.Add(itemAbrir);
+            menu.Items.Add(itemConfig);
+            menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
+            menu.Items.Add(itemSair);
+
+            _trayIcon.ContextMenuStrip = menu;
+            _trayIcon.DoubleClick += (s, e) => RestaurarJanelaPrincipal();
+
+            MemoriaRAM.AoAtualizarStatus += status =>
+            {
+                TxtRamResumo.Text = $"{status.UsadaGB:F1} GB / {status.TotalGB:F1} GB ({status.PorcentagemUso}% em uso)";
+                TxtRamPercentualLivre.Text = $"Livre: {status.PorcentagemLivre}% • Paginação livre: {status.PaginacaoLivrePorcento}% • Cache livre: {status.CacheSistemaLivrePorcento}%";
+                PbUsoRam.Value = status.PorcentagemUso;
+
+                if (_trayIcon != null)
+                {
+                    // Limite máximo do NotifyIcon.Text no Windows Forms é 63 caracteres
+                    string textoBandeja = $"NEXORA PC Tools\nRAM livre: {status.PorcentagemLivre}%\nPagin. livre: {status.PaginacaoLivrePorcento}%\nCache livre: {status.CacheSistemaLivrePorcento}%";
+                    _trayIcon.Text = textoBandeja.Length > 63 ? textoBandeja[..63] : textoBandeja;
+                }
+            };
+
+            MemoriaRAM.AoExecutarLimpezaAuto += (liberadoMB, motivo) =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    Log($"Limpeza automática de RAM ({motivo}) — {liberadoMB} MB liberados.");
+                    if (MemoriaRAM.Config.ExibirNotificacoes && _trayIcon != null)
+                    {
+                        _trayIcon.ShowBalloonTip(2500, "NEXORA — Memória RAM", $"Liberados {liberadoMB} MB ({motivo})", System.Windows.Forms.ToolTipIcon.Info);
+                    }
+                });
+            };
+
+            MemoriaRAM.IniciarMonitoramento();
+        }
+
+        private void RestaurarJanelaPrincipal()
+        {
+            ShowInTaskbar = true;
+            Show();
+            WindowState = WindowState.Normal;
+            Activate();
+        }
+
+        private void MainWindow_Closing(object? sender, CancelEventArgs e)
+        {
+            if (!_encerrandoAplicacao && MemoriaRAM.Config.MinimizarParaBandeja)
+            {
+                e.Cancel = true;
+                ShowInTaskbar = false;
+                Hide();
+            }
+            else if (_trayIcon != null)
+            {
+                _trayIcon.Visible = false;
+                _trayIcon.Dispose();
+            }
+        }
+
+        private void CarregarInterfaceConfiguracoes()
+        {
+            _carregandoConfig = true;
+            var cfg = MemoriaRAM.Config;
+
+            ChkWorkingSet.IsChecked = cfg.LimparWorkingSet;
+            ChkStandbyList.IsChecked = cfg.LimparStandbyList;
+            ChkModifiedList.IsChecked = cfg.LimparModifiedList;
+            ChkLowPriorityStandby.IsChecked = cfg.LimparLowPriorityStandby;
+
+            ChkAutoPorcentagem.IsChecked = cfg.AutoLimparPorPorcentagem;
+            SldLimitePorcentagem.Value = cfg.LimitePorcentagem;
+            TxtLimitePorcentagem.Text = $"{cfg.LimitePorcentagem}%";
+
+            ChkAutoTempo.IsChecked = cfg.AutoLimparPorTempo;
+            TxtIntervaloMinutos.Text = cfg.IntervaloMinutos.ToString();
+
+            ChkMinimizarBandeja.IsChecked = cfg.MinimizarParaBandeja;
+            ChkExibirNotificacoes.IsChecked = cfg.ExibirNotificacoes;
+            ChkIniciarComWindows.IsChecked = MemoriaRAM.EstaIniciandoComWindows();
+
+            _carregandoConfig = false;
+        }
+
+        private void RamConfig_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_carregandoConfig) return;
+
+            var cfg = MemoriaRAM.Config;
+            cfg.LimparWorkingSet = ChkWorkingSet.IsChecked == true;
+            cfg.LimparStandbyList = ChkStandbyList.IsChecked == true;
+            cfg.LimparModifiedList = ChkModifiedList.IsChecked == true;
+            cfg.LimparLowPriorityStandby = ChkLowPriorityStandby.IsChecked == true;
+
+            cfg.AutoLimparPorPorcentagem = ChkAutoPorcentagem.IsChecked == true;
+            cfg.AutoLimparPorTempo = ChkAutoTempo.IsChecked == true;
+
+            cfg.MinimizarParaBandeja = ChkMinimizarBandeja.IsChecked == true;
+            cfg.ExibirNotificacoes = ChkExibirNotificacoes.IsChecked == true;
+
+            MemoriaRAM.SalvarConfig();
+        }
+
+        private void SldLimitePorcentagem_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (TxtLimitePorcentagem == null) return;
+            int valor = (int)e.NewValue;
+            TxtLimitePorcentagem.Text = $"{valor}%";
+
+            if (_carregandoConfig) return;
+            MemoriaRAM.Config.LimitePorcentagem = valor;
+            MemoriaRAM.SalvarConfig();
+        }
+
+        private void TxtIntervaloMinutos_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (_carregandoConfig) return;
+
+            if (int.TryParse(TxtIntervaloMinutos.Text.Trim(), out int minutos) && minutos >= 1)
+            {
+                MemoriaRAM.Config.IntervaloMinutos = minutos;
+                MemoriaRAM.SalvarConfig();
+            }
+            else
+            {
+                TxtIntervaloMinutos.Text = MemoriaRAM.Config.IntervaloMinutos.ToString();
+            }
+        }
+
+        private async void ChkIniciarComWindows_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_carregandoConfig) return;
+            bool ativar = ChkIniciarComWindows.IsChecked == true;
+
+            await Task.Run(() => MemoriaRAM.DefinirInicioComWindows(ativar));
+            Log(ativar ? "✓ Inicialização com o Windows ativada (minimizado na bandeja)." : "Inicialização com o Windows desativada.");
+        }
+
+        private async void BtnLimparRamAgora_Click(object sender, RoutedEventArgs e)
+        {
+            BtnLimparRamAgora.IsEnabled = false;
+            try
+            {
+                Log("Executando limpeza de memória RAM...");
+                double liberadoMB = await Task.Run(() => MemoriaRAM.Limpar("Manual"));
+                Log($"✓ Limpeza de RAM concluída — {liberadoMB} MB liberados.");
+            }
+            finally
+            {
+                BtnLimparRamAgora.IsEnabled = true;
+            }
+        }
 
         // --- ATIVAÇÃO ---
         private async void BtnAtivarWindows_Click(object sender, RoutedEventArgs e)
