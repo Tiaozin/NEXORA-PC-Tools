@@ -409,7 +409,7 @@
                     </StackPanel>
                     <Border Height="1"
                             Background="#28213E"
-                            Margin="0,18,0,0"/>
+                            Margin="0,18,0,0"/>v 
                 </StackPanel>
 
                 <StackPanel x:Name="SidebarMenu"
