@@ -168,7 +168,7 @@ namespace NEXUS_PC_Tools
                 if (_trayIcon != null)
                 {
                     // Limite máximo do NotifyIcon.Text no Windows Forms é 63 caracteres
-                    string textoBandeja = $"NEXORA PC Tools\nRAM livre: {status.PorcentagemLivre}%\nPagin. livre: {status.PaginacaoLivrePorcento}%\nCache livre: {status.CacheSistemaLivrePorcento}%";
+                    string textoBandeja = $"RAM livre: {status.PorcentagemLivre}%\nPagin. livre: {status.PaginacaoLivrePorcento}%\nCache livre: {status.CacheSistemaLivrePorcento}%";
                     _trayIcon.Text = textoBandeja.Length > 63 ? textoBandeja[..63] : textoBandeja;
                 }
             };
