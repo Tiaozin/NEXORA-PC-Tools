@@ -27,7 +27,9 @@ Acesse a aba **[Releases](../../releases)** do repositório e escolha a versão 
 2. **Versão Portátil (`NEXORA-PC-Tools-v3.0-Portatil.zip`):**
    Basta extrair o arquivo `.zip` e executar direto, sem precisar instalar nada — ideal para pendrive de bancada.
 
-> **Nota:** Recomenda-se executar o programa como **Administrador** para que todas as rotinas de limpeza, serviços e planos de energia funcionem sem restrições.
+> **Nota sobre permissões e aviso do Windows:**
+> - Recomenda-se executar o programa como **Administrador** para que todas as rotinas de limpeza, serviços e planos de energia funcionem sem restrições.
+> - Por ser um projeto independente e de código aberto sem certificado digital pago, o **Windows SmartScreen** pode exibir um aviso na primeira execução. Caso apareça, clique em **Mais informações** > **Executar assim mesmo**. Todo o código-fonte está disponível neste repositório para auditoria.
 
 ---
 
