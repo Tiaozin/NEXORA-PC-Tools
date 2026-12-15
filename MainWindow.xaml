@@ -384,11 +384,18 @@
                 Background="#120F1D"
                 BorderBrush="#28213E"
                 BorderThickness="0,0,1,0">
-            <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Top"
-                        Margin="18,22,18,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- TOPO FIXO (LOGO) -->
+                <StackPanel Grid.Row="0"
+                            Margin="18,22,18,12">
                     <StackPanel Orientation="Horizontal"
-                            VerticalAlignment="Center">
+                                VerticalAlignment="Center">
                         <Border Width="42"
                                 Height="42"
                                 CornerRadius="10"
@@ -401,7 +408,7 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Foreground="#F5F3FF"/>
-                            <TextBlock Text="PC Tools • v3.2"
+                            <TextBlock Text="PC Tools • v3.3"
                                        FontSize="11.5"
                                        FontWeight="Medium"
                                        Foreground="#9F7AEA"/>
@@ -409,132 +416,137 @@
                     </StackPanel>
                     <Border Height="1"
                             Background="#28213E"
-                            Margin="0,18,0,0"/>
+                            Margin="0,16,0,0"/>
                 </StackPanel>
 
-                <StackPanel x:Name="SidebarMenu"
-                        DockPanel.Dock="Top">
-                    <TextBlock Text="SISTEMAS"
-                               FontSize="10.5"
-                               FontWeight="Bold"
-                               Foreground="#6E648C"
-                               Margin="22,2,0,6"/>
-                    <Button x:Name="BtnNavAtivacao"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Ativacao"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🔑"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Ativação"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavProgramas"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Programas"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="📦"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Programas (WinGet)"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavIsos"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Isos"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="💿"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Download de ISOs"/>
-                        </StackPanel>
-                    </Button>
+                <!-- MEIO ROLÁVEL (MENU DE NAVEGAÇÃO) -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              Margin="0,0,4,8">
+                    <StackPanel x:Name="SidebarMenu">
+                        <TextBlock Text="SISTEMAS"
+                                   FontSize="10.5"
+                                   FontWeight="Bold"
+                                   Foreground="#6E648C"
+                                   Margin="22,2,0,6"/>
+                        <Button x:Name="BtnNavAtivacao"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Ativacao"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🔑"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Ativação"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavProgramas"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Programas"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📦"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Programas (WinGet)"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavIsos"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Isos"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💿"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Download de ISOs"/>
+                            </StackPanel>
+                        </Button>
 
-                    <TextBlock Text="FERRAMENTAS"
-                               FontSize="10.5"
-                               FontWeight="Bold"
-                               Foreground="#6E648C"
-                               Margin="22,18,0,6"/>
-                    <Button x:Name="BtnNavInfo"
-                            Style="{StaticResource MenuBtnActive}"
-                            Tag="Info"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="💻"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Informações do PC"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavOtimizacao"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Otimizacao"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🚀"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Otimização"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavEnergia"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Energia"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="⚡"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Energia"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavDrivers"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Drivers"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🎮"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Drivers"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavLimpeza"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Limpeza"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🧹"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Limpeza"/>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="BtnNavMemoria"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Memoria"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🧠"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Memória RAM"/>
-                        </StackPanel>
-                    </Button>
+                        <TextBlock Text="FERRAMENTAS"
+                                   FontSize="10.5"
+                                   FontWeight="Bold"
+                                   Foreground="#6E648C"
+                                   Margin="22,16,0,6"/>
+                        <Button x:Name="BtnNavInfo"
+                                Style="{StaticResource MenuBtnActive}"
+                                Tag="Info"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💻"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Informações do PC"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavOtimizacao"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Otimizacao"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🚀"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Otimização"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavEnergia"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Energia"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚡"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Energia"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavDrivers"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Drivers"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🎮"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Drivers"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavLimpeza"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Limpeza"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🧹"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Limpeza"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnNavMemoria"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Memoria"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🧠"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Memória RAM"/>
+                            </StackPanel>
+                        </Button>
 
-                    <TextBlock Text="GERAL"
-                               FontSize="10.5"
-                               FontWeight="Bold"
-                               Foreground="#6E648C"
-                               Margin="22,18,0,6"/>
-                    <Button x:Name="BtnNavConfig"
-                            Style="{StaticResource MenuBtn}"
-                            Tag="Config"
-                            Click="Nav_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="⚙️"
-                                    Margin="0,0,10,0"/>
-                            <TextBlock Text="Configurações"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
+                        <TextBlock Text="GERAL"
+                                   FontSize="10.5"
+                                   FontWeight="Bold"
+                                   Foreground="#6E648C"
+                                   Margin="22,16,0,6"/>
+                        <Button x:Name="BtnNavConfig"
+                                Style="{StaticResource MenuBtn}"
+                                Tag="Config"
+                                Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚙️"
+                                           Margin="0,0,10,0"/>
+                                <TextBlock Text="Configurações"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
 
-                <Border DockPanel.Dock="Bottom"
-                        Margin="14,0,14,16"
+                <!-- RODAPÉ FIXO (MODO ADMINISTRADOR) -->
+                <Border Grid.Row="2"
+                        Margin="14,4,14,16"
                         Padding="12,10"
                         Background="#171326"
                         BorderBrush="#28213E"
@@ -542,15 +554,15 @@
                         CornerRadius="8">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="8"
-                                Height="8"
-                                Fill="#8B5CF6"
-                                Margin="0,0,8,0"/>
+                                 Height="8"
+                                 Fill="#8B5CF6"
+                                 Margin="0,0,8,0"/>
                         <TextBlock Text="Modo Administrador"
                                    FontSize="11.5"
                                    Foreground="#A79EC2"/>
                     </StackPanel>
                 </Border>
-            </DockPanel>
+            </Grid>
         </Border>
 
         <Grid Grid.Column="1"
