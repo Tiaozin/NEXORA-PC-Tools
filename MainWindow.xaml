@@ -401,7 +401,7 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Foreground="#F5F3FF"/>
-                            <TextBlock Text="PC Tools • v3.1"
+                            <TextBlock Text="PC Tools • v3.2"
                                        FontSize="11.5"
                                        FontWeight="Medium"
                                        Foreground="#9F7AEA"/>
@@ -1372,13 +1372,13 @@
                                           Checked="RamConfig_Changed"
                                           Unchecked="RamConfig_Changed"/>
                                 <CheckBox x:Name="ChkStandbyList"
-                                          Content="Standby List (Cache de arquivos)"
+                                          Content="Standby List (pode causar engasgos em jogos)"
                                           Style="{StaticResource ModernCheckBox}"
                                           Margin="0,0,0,8"
                                           Checked="RamConfig_Changed"
                                           Unchecked="RamConfig_Changed"/>
                                 <CheckBox x:Name="ChkModifiedList"
-                                          Content="Modified Page List"
+                                          Content="Modified Page List (pode causar engasgos em jogos)"
                                           Style="{StaticResource ModernCheckBox}"
                                           Margin="0,0,0,8"
                                           Checked="RamConfig_Changed"
@@ -1386,9 +1386,14 @@
                                 <CheckBox x:Name="ChkLowPriorityStandby"
                                           Content="Low Priority Standby List"
                                           Style="{StaticResource ModernCheckBox}"
-                                          Margin="0"
+                                          Margin="0,0,0,10"
                                           Checked="RamConfig_Changed"
                                           Unchecked="RamConfig_Changed"/>
+
+                                <TextBlock Text="💡 Deixar Standby List ou Modified Page List ativos limpa mais RAM, mas pode causar engasgos (stutter) durante jogos."
+                                           FontSize="11.5"
+                                           Foreground="#A79EC2"
+                                           TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 

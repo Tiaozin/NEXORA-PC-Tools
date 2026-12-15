@@ -44,6 +44,23 @@ namespace NEXUS_PC_Tools
                 WindowState = WindowState.Minimized;
                 ShowInTaskbar = false;
                 Hide();
+                MemoriaRAM.ReduzirMemoriaEmSegundoPlano();
+            }
+        }
+
+        private void MainWindow_Closing(object? sender, CancelEventArgs e)
+        {
+            if (!_encerrandoAplicacao && MemoriaRAM.Config.MinimizarParaBandeja)
+            {
+                e.Cancel = true;
+                ShowInTaskbar = false;
+                Hide();
+                MemoriaRAM.ReduzirMemoriaEmSegundoPlano();
+            }
+            else if (_trayIcon != null)
+            {
+                _trayIcon.Visible = false;
+                _trayIcon.Dispose();
             }
         }
 
@@ -194,21 +211,6 @@ namespace NEXUS_PC_Tools
             Show();
             WindowState = WindowState.Normal;
             Activate();
-        }
-
-        private void MainWindow_Closing(object? sender, CancelEventArgs e)
-        {
-            if (!_encerrandoAplicacao && MemoriaRAM.Config.MinimizarParaBandeja)
-            {
-                e.Cancel = true;
-                ShowInTaskbar = false;
-                Hide();
-            }
-            else if (_trayIcon != null)
-            {
-                _trayIcon.Visible = false;
-                _trayIcon.Dispose();
-            }
         }
 
         private void CarregarInterfaceConfiguracoes()

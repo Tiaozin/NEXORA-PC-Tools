@@ -19,18 +19,22 @@ class StatusMemoria
 class ConfiguracaoRAM
 {
     public bool LimparWorkingSet { get; set; } = true;
-    public bool LimparStandbyList { get; set; } = true;
-    public bool LimparModifiedList { get; set; } = true;
+    public bool LimparSystemFileCache { get; set; } = true;
+    public bool LimparStandbyList { get; set; } = false;
+    public bool LimparModifiedList { get; set; } = false;
     public bool LimparLowPriorityStandby { get; set; } = true;
+    public bool LimparRegistryCache { get; set; } = true;
+    public bool CombinarListasMemoria { get; set; } = true;
+    public bool LimparModifiedFileCache { get; set; } = true;
 
     public bool AutoLimparPorPorcentagem { get; set; } = true;
-    public int LimitePorcentagem { get; set; } = 80;
+    public int LimitePorcentagem { get; set; } = 70;
 
-    public bool AutoLimparPorTempo { get; set; } = false;
-    public int IntervaloMinutos { get; set; } = 15;
+    public bool AutoLimparPorTempo { get; set; } = true;
+    public int IntervaloMinutos { get; set; } = 5;
 
     public bool MinimizarParaBandeja { get; set; } = true;
-    public bool ExibirNotificacoes { get; set; } = true;
+    public bool ExibirNotificacoes { get; set; } = false;
 }
 
 class MemoriaRAM
@@ -53,8 +57,22 @@ class MemoriaRAM
 
     #region APIs Nativas do Windows
 
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern IntPtr CreateFile(string lpFileName, uint dwDesiredAccess, uint dwShareMode, IntPtr lpSecurityAttributes, uint dwCreationDisposition, uint dwFlagsAndAttributes, IntPtr hTemplateFile);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool FlushFileBuffers(IntPtr hFile);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool CloseHandle(IntPtr hObject);
+
     [DllImport("psapi.dll")]
     private static extern int EmptyWorkingSet(IntPtr hwProc);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool SetProcessWorkingSetSize(IntPtr hProcess, IntPtr dwMinimumWorkingSetSize, IntPtr dwMaximumWorkingSetSize);
 
     [DllImport("ntdll.dll")]
     private static extern uint NtSetSystemInformation(int InfoClass, IntPtr Info, int Length);
@@ -62,6 +80,10 @@ class MemoriaRAM
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GlobalMemoryStatusEx(ref MEMORYSTATUSEX lpBuffer);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetSystemFileCacheSize(IntPtr MinimumFileCacheSize, IntPtr MaximumFileCacheSize, int Flags);
 
     [DllImport("psapi.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -110,6 +132,14 @@ class MemoriaRAM
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    private struct MEMORY_COMBINE_INFORMATION_EX
+    {
+        public IntPtr Handle;
+        public UIntPtr PagesCombined;
+        public ulong Flags;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     private struct LUID { public uint LowPart; public int HighPart; }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -124,6 +154,8 @@ class MemoriaRAM
     private const int MemoryFlushModifiedList = 3;
     private const int MemoryPurgeStandbyList = 4;
     private const int MemoryPurgeLowPriorityStandbyList = 5;
+    private const int MemoryPurgeRegistryCache = 6;
+    private const int SystemCombinePhysicalMemoryInformation = 130;
 
     #endregion
 
@@ -200,9 +232,49 @@ class MemoriaRAM
                 }
             }
 
+            if (Config.LimparSystemFileCache)
+            {
+                SetSystemFileCacheSize(new IntPtr(-1), new IntPtr(-1), 0);
+            }
+
+            if (Config.LimparModifiedFileCache)
+            {
+                foreach (var drive in DriveInfo.GetDrives())
+                {
+                    if (drive.DriveType == DriveType.Fixed)
+                    {
+                        string volumePath = @"\\.\" + drive.Name.TrimEnd('\\');
+                        IntPtr hVol = CreateFile(volumePath, 0x40000000, 0x00000001 | 0x00000002, IntPtr.Zero, 3, 0, IntPtr.Zero);
+                        if (hVol != IntPtr.Zero && hVol != new IntPtr(-1))
+                        {
+                            FlushFileBuffers(hVol);
+                            CloseHandle(hVol);
+                        }
+                    }
+                }
+            }
+
             if (Config.LimparModifiedList) LimparListaSistema(MemoryFlushModifiedList);
             if (Config.LimparLowPriorityStandby) LimparListaSistema(MemoryPurgeLowPriorityStandbyList);
             if (Config.LimparStandbyList) LimparListaSistema(MemoryPurgeStandbyList);
+            if (Config.LimparRegistryCache) LimparListaSistema(MemoryPurgeRegistryCache);
+
+            if (Config.CombinarListasMemoria)
+            {
+                IntPtr ptrCombine = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(MEMORY_COMBINE_INFORMATION_EX)));
+                try
+                {
+                    NtSetSystemInformation(SystemCombinePhysicalMemoryInformation, ptrCombine, Marshal.SizeOf(typeof(MEMORY_COMBINE_INFORMATION_EX)));
+                }
+                catch { }
+                finally
+                {
+                    Marshal.FreeHGlobal(ptrCombine);
+                }
+            }
+
+            if (motivo != "Manual")
+                ReduzirMemoriaEmSegundoPlano();
 
             var depois = ObterStatus();
             double liberadoMB = (depois.LivreGB - antes.LivreGB) * 1024.0;
@@ -217,6 +289,18 @@ class MemoriaRAM
         {
             _limpandoAgora = false;
         }
+    }
+
+    public static void ReduzirMemoriaEmSegundoPlano()
+    {
+        try
+        {
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            SetProcessWorkingSetSize(Process.GetCurrentProcess().Handle, new IntPtr(-1), new IntPtr(-1));
+        }
+        catch { }
     }
 
     public static void IniciarMonitoramento()
