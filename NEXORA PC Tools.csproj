@@ -10,6 +10,16 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\nexora.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
+
+    <Product>NEXORA PC Tools</Product>
+    <Authors>Tiaozin (Sebastião Marcos)</Authors>
+    <Company>Tiaozin</Company>
+    <Copyright>Copyright © 2026 Tiaozin. Licenciado sob GNU GPL-3.0.</Copyright>
+    <Description>Otimização nativa e utilitários avançados para Windows 10/11</Description>
+    <RepositoryUrl>https://github.com/Tiaozin/NEXORA-PC-Tools</RepositoryUrl>
+    <Version>3.2.0</Version>
+    <FileVersion>3.2.0.0</FileVersion>
+    <AssemblyVersion>3.2.0.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
