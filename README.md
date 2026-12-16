@@ -24,9 +24,9 @@
 
 Acesse a aba **[Releases](../../releases)** do repositório e escolha a versão ideal para você:
 
-1. **Instalador (`NEXORA-PC-Tools-v3.2-Setup.exe`) — Recomendado:**
+1. **Instalador (`NEXORA-PC-Tools-Setup.exe`) — Recomendado:**
    Instala o aplicativo no Windows e cria atalhos na Área de Trabalho e no Menu Iniciar.
-2. **Versão Portátil (`NEXORA-PC-Tools-v3.2-Portatil.zip`):**
+2. **Versão Portátil (`NEXORA-PC-Tools-Portatil.zip`):**
    Basta extrair o arquivo `.zip` e executar direto, sem precisar instalar nada — ideal para pendrive de bancada.
 
 > **Nota sobre permissões e aviso do Windows:**
