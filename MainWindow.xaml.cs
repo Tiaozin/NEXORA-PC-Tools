@@ -443,10 +443,10 @@ namespace NEXUS_PC_Tools
 
         private void BtnIsoWin11_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_11_links", "página do Windows 11");
         private void BtnIsoWin10_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_10_links", "página do Windows 10");
-        private void BtnMctWin11_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_ltsc_links", "download do Media Creation Tool (Win 11)");
-        private void BtnMctWin10_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_ltsc_links", "download do Media Creation Tool (Win 10)");
-        private void BtnIsoWin11Ltsc_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise", "Windows 11 LTSC");
-        private void BtnIsoWin10Ltsc_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://www.microsoft.com/en-us/evalcenter/evaluate-windows-10-enterprise", "Windows 10 LTSC");
+        private void BtnMctWin11_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://www.microsoft.com/pt-br/software-download/windows11", "download do Media Creation Tool (Win 11)");
+        private void BtnMctWin10_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://www.microsoft.com/pt-br/software-download/windows10", "download do Media Creation Tool (Win 10)");
+        private void BtnIsoWin11Ltsc_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_ltsc_links", "Windows 11 LTSC");
+        private void BtnIsoWin10Ltsc_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows_ltsc_links", "Windows 10 LTSC");
         private void BtnIsoServer_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://massgrave.dev/windows-server-links", "Windows Server");
         private void BtnBaixarRufus_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://rufus.ie/pt_BR/", "site oficial do Rufus");
         private void BtnBaixarVentoy_Click(object sender, RoutedEventArgs e) => AbrirUrl("https://www.ventoy.net/en/download.html", "site oficial do Ventoy");
